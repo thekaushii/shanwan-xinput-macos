@@ -63,7 +63,7 @@ nano shanwan_xinput.c
 
 ```
 
-Scroll down to the `KNOWN_DEVICES` array near the top of the file and add your custom controller entry:
+Scroll down to the `KNOWN_DEVICES` array near the top of the file and add your custom controller entry (note: currently my personal controller's PID AND VID is entered in the code, you'll have to change that manually):
 
 ```c
 static const KnownDevice KNOWN_DEVICES[] = {
