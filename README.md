@@ -1,6 +1,3 @@
-# ShanWan Redgear XInput Promoter & Converter for macOS
-User-space utility for macOS that promotes ShanWan / Redgear wired controllers into XInput mode via libusb and translates DirectInput HID reports into standard XInput frames.
-
 # ShanWan Redgear XInput Converter for macOS
 
 A lightweight, user-space utility for macOS that initializes ShanWan-based wired gamepads and third-party controllers (such as the Redgear Pro) into true XInput mode via `libusb`, translating DirectInput HID reports into standard XInput frames and SDL2 mappings.
