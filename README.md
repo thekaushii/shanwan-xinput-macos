@@ -86,10 +86,7 @@ sudo ./shanwan-xinput
 
 ```
 
-### This happens because your controller is successfully sending raw USB signals to your Mac, but games (which use standard input frameworks like SDL, Steam Input, or macOS `GCController`) do not automatically know how to map those specific button numbers and thumbstick axes to an Xbox layout without an **SDL game controller mapping string**.
-
-To fix this so games pick up your inputs properly, you need to expose your custom SDL configuration string to your games or game launcher.
-
+### Now, we want to make sure that steam or any other game launcher/game is able to recognize our controller's inputs!
 1. **Configure the SDL Environment Variable:**
 Open your terminal and export the SDL mapping string so that any game or app using SDL2/SDL3 (like Steam, emulators, or native Mac games) recognizes your controller instantly:
 
