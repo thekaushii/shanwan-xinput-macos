@@ -85,3 +85,35 @@ make clean && make
 sudo ./shanwan-xinput
 
 ```
+
+### This happens because your controller is successfully sending raw USB signals to your Mac, but games (which use standard input frameworks like SDL, Steam Input, or macOS `GCController`) do not automatically know how to map those specific button numbers and thumbstick axes to an Xbox layout without an **SDL game controller mapping string**.
+
+To fix this so games pick up your inputs properly, you need to expose your custom SDL configuration string to your games or game launcher.
+
+1. **Configure the SDL Environment Variable:**
+Open your terminal and export the SDL mapping string so that any game or app using SDL2/SDL3 (like Steam, emulators, or native Mac games) recognizes your controller instantly:
+
+```bash
+export SDL_GAMECONTROLLERCONFIG="03000000632500007505000000010000,ShanWan Redgear XInput,a:b2,b:b1,x:b3,y:b0,back:b8,guide:b12,start:b9,leftstick:b10,rightstick:b11,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:b6,righttrigger:b7,platform:Mac OS X;"
+
+```
+
+*Verification:* Run `echo $SDL_GAMECONTROLLERCONFIG` in Terminal and ensure it prints out the full configuration string starting with `03000000...`.
+
+
+2. **Make the Mapping Permanent:**
+To ensure games pick up the controller every time without you having to retype that command, add it to your shell profile:
+
+```bash
+echo 'export SDL_GAMECONTROLLERCONFIG="03000000632500007505000000010000,ShanWan Redgear XInput,a:b2,b:b1,x:b3,y:b0,back:b8,guide:b12,start:b9,leftstick:b10,rightstick:b11,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:b6,righttrigger:b7,platform:Mac OS X;"' >> ~/.zshrc
+
+```
+
+*Verification:* Restart your Terminal app, run `echo $SDL_GAMECONTROLLERCONFIG`, and confirm the mapping string is still there.
+
+
+3. **Run Your Game Alongside the Converter:**
+Leave your converter tool running in the terminal (`sudo ./shanwan-xinput`), and launch your game or compatibility layer (like Steam, Whisky, or CrossOver) right after.
+*Verification:* Open your game's controller settings menu; it should now highlight an active "Xbox 360 Controller" or "ShanWan Redgear XInput" gamepad and respond to your button presses.
+
+**now, steam should be able to recognize the converted controller strokes**
