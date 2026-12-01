@@ -41,7 +41,6 @@ typedef struct {
 } KnownDevice;
 
 static const KnownDevice KNOWN_DEVICES[] = {
-    {0x2563, 0x0581, "My Redgear Custom Controller", true},
     {0x2563, 0x0575, "ShanWan Redgear Wired (DirectInput Mode)", true},
     {0x2563, 0x0526, "ShanWan Redgear Gamepad (HJD-X)", true},
     {0x20bc, 0x5001, "ShanWan Fallback Gamepad", true},
@@ -66,9 +65,9 @@ static inline int16_t scale_axis_u8_to_i16(uint8_t val, bool invert) {
 
 int send_xinput_promotion_sequence(libusb_device_handle *handle, uint8_t ep_out) {
     int transferred = 0;
-    uint8_t power_on[]    = {0x05, 0x20, 0x00, 0x01, 0x00};
-    uint8_t led_on[]      = {0x0a, 0x20, 0x00, 0x03, 0x00, 0x01, 0x14};
-    uint8_t auth_done[]   = {0x06, 0x20, 0x00, 0x02, 0x01, 0x00};
+    uint8_t power_on[]     = {0x05, 0x20, 0x00, 0x01, 0x00};
+    uint8_t led_on[]       = {0x0a, 0x20, 0x00, 0x03, 0x00, 0x01, 0x14};
+    uint8_t auth_done[]    = {0x06, 0x20, 0x00, 0x02, 0x01, 0x00};
     uint8_t xbox360_led1[] = {0x01, 0x03, 0x06};
 
     libusb_interrupt_transfer(handle, ep_out, power_on, sizeof(power_on), &transferred, 200);
